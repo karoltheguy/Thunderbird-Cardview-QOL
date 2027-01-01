@@ -1,0 +1,56 @@
+{
+  "htmlLang": {
+    "message": "de"
+  },
+  "extensionDescription": {
+    "message": "Praktische Verbesserungen für die Kartenansicht"
+  },
+  "deleteButton": {
+    "message": "Nachricht löschen"
+  },
+  "optionsTitle": {
+    "message": "Cardview QOL – Einstellungen"
+  },
+  "optionsIntro": {
+    "message": "Passen Sie die Kartenansicht in Thunderbird an."
+  },
+  "sectionHover": {
+    "message": "Einstellungen für die Kartenansicht"
+  },
+  "deleteLabel": {
+    "message": "Löschen-Schaltfläche nur beim Überfahren mit der Maus anzeigen"
+  },
+  "deleteDescription": {
+    "message": "EIN: Das Papierkorb-Symbol erscheint nur, wenn Sie mit der Maus über eine Karte fahren. AUS: Es ist immer sichtbar."
+  },
+  "starLabel": {
+    "message": "Kennzeichnung (Stern) nur beim Überfahren mit der Maus anzeigen"
+  },
+  "starDescription": {
+    "message": "Blendet den Stern aus und zeigt ihn erst, wenn Sie mit der Maus über eine Karte fahren. Bei gekennzeichneten Nachrichten bleibt er sichtbar."
+  },
+  "indicatorLabel": {
+    "message": "Balken für gelesen/ungelesen"
+  },
+  "indicatorDescription": {
+    "message": "Zeigt bei ungelesenen Nachrichten links einen farbigen Balken. Ein Klick darauf markiert die Nachricht als gelesen oder ungelesen."
+  },
+  "colorLabel": {
+    "message": "Farbe des Balkens"
+  },
+  "colorDescription": {
+    "message": "Farbe des Balkens bei ungelesenen Nachrichten. Wählen Sie eine Farbe aus oder geben Sie einen 6-stelligen Hex-Wert ein."
+  },
+  "colorHexLabel": {
+    "message": "Hex-Wert für die Farbe des Balkens"
+  },
+  "statusSaved": {
+    "message": "✓ Gespeichert"
+  },
+  "statusSaveError": {
+    "message": "Einstellungen konnten nicht gespeichert werden"
+  },
+  "statusLoadError": {
+    "message": "Einstellungen konnten nicht geladen werden"
+  }
+}

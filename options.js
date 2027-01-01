@@ -26,6 +26,23 @@ const versionLabel = document.getElementById("version-label");
 const colorIndicator = document.getElementById("color-indicator");
 const colorIndicatorHex = document.getElementById("color-indicator-hex");
 
+// The markup carries the English text, so a missing translation leaves it as is.
+function translatePage() {
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    const message = browser.i18n.getMessage(element.dataset.i18n);
+    if (message) element.textContent = message;
+  }
+  for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
+    const message = browser.i18n.getMessage(element.dataset.i18nAriaLabel);
+    if (message) element.setAttribute("aria-label", message);
+  }
+  // Names the language actually shown, which is English for any UI language
+  // without a translation.
+  document.documentElement.lang = browser.i18n.getMessage("htmlLang") || "en";
+}
+
+translatePage();
+
 // Show extension version
 if (typeof browser !== "undefined" && browser.runtime?.getManifest) {
   const manifest = browser.runtime.getManifest();
@@ -77,7 +94,7 @@ async function onToggleChange(event) {
 }
 
 function flashSaved() {
-  statusBar.textContent = "✓ Saved";
+  statusBar.textContent = browser.i18n.getMessage("statusSaved");
   // A later successful save clears a stale load error, otherwise the two
   // colours fight over the same element.
   statusBar.classList.remove("error");
@@ -93,7 +110,7 @@ function flashSaved() {
 function showError(message, error) {
   console.error(`CardviewQOL: ${message}`, error);
   clearTimeout(statusBar._timer);
-  statusBar.textContent = "Could not save settings";
+  statusBar.textContent = browser.i18n.getMessage("statusSaveError");
   statusBar.classList.remove("saved");
   statusBar.classList.add("error");
 }
@@ -146,6 +163,6 @@ colorIndicatorHex.addEventListener("change", onColorHexChange);
 // loads this with a plain <script src>, where top-level await is a syntax error.
 loadSettings().catch((error) => { // NOSONAR
   console.error("CardviewQOL: loading settings failed", error);
-  statusBar.textContent = "Could not load settings";
+  statusBar.textContent = browser.i18n.getMessage("statusLoadError");
   statusBar.classList.add("error");
 });

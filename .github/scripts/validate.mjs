@@ -2,7 +2,7 @@
 // Validation checks for the Cardview QOL add-on. Run from the repository root.
 // Lives under .github/ so it is never swept into the XPI by build.yml.
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const failures = [];
@@ -231,6 +231,38 @@ check("each toggle input is referenced by exactly one for=", () => {
       `expected exactly one for= per toggle input, got: ${wrongCounts.join(", ")}`
     );
   }
+});
+
+console.log("\ntranslations");
+
+check("every locale has the same messages and covers every used key", () => {
+  const messagesOf = (locale) => readJson(`_locales/${locale}/messages.json`);
+  const reference = Object.keys(messagesOf(manifest.default_locale));
+  const problems = [];
+
+  for (const locale of readdirSync("_locales")) {
+    const messages = messagesOf(locale);
+    for (const key of reference) {
+      if (!messages[key]?.message) problems.push(`${locale}: missing ${key}`);
+    }
+    for (const key of Object.keys(messages)) {
+      if (!reference.includes(key)) problems.push(`${locale}: unknown ${key}`);
+    }
+  }
+
+  const scripts = ["options.js", "implementation.js"]
+    .map((file) => readFileSync(file, "utf8"))
+    .join("\n");
+  const used = [
+    ...JSON.stringify(manifest).matchAll(/__MSG_(\w+?)__/g),
+    ...optionsHtml.matchAll(/\bdata-i18n(?:-aria-label)?="([^"]+)"/g),
+    ...scripts.matchAll(/\b(?:getMessage|localizeMessage)\("([^"]+)"\)/g),
+  ];
+  for (const [, key] of used) {
+    if (!reference.includes(key)) problems.push(`used but not defined: ${key}`);
+  }
+
+  if (problems.length > 0) throw new Error(problems.join("\n"));
 });
 
 // On a tag push the release job publishes whatever manifest.json says, so a
