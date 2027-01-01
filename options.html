@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cardview QOL — Settings</title>
+  <title data-i18n="optionsTitle">Cardview QOL — Settings</title>
   <style>
     /* Neutral, system-like palette. Light by default; Thunderbird (Firefox
        based) reports the OS theme via prefers-color-scheme, so the dark
@@ -251,17 +251,17 @@
 
 <body>
   <header>
-    <h1>Cardview QOL — Settings</h1>
-    <p>Customize your cardview experience in Thunderbird.</p>
+    <h1 data-i18n="optionsTitle">Cardview QOL — Settings</h1>
+    <p data-i18n="optionsIntro">Customize Cards View in Thunderbird.</p>
   </header>
 
-  <p class="section-label">Card Hover Features</p>
+  <p class="section-label" data-i18n="sectionHover">Cards View Options</p>
 
   <div class="card">
     <div class="setting-row">
       <div class="setting-info">
-        <label for="toggle-delete">Delete button: hover-only</label>
-        <span class="description" id="desc-delete">ON: trash icon appears only when hovering a card. OFF: always visible.</span>
+        <label for="toggle-delete" data-i18n="deleteLabel">Show delete button only on hover</label>
+        <span class="description" id="desc-delete" data-i18n="deleteDescription">ON: The trash icon appears only when you hover over a card. OFF: It is always visible.</span>
       </div>
       <div class="toggle-wrapper">
         <input class="toggle-input" type="checkbox" id="toggle-delete" role="switch" aria-checked="false" aria-describedby="desc-delete" data-key="showDeleteButton" />
@@ -274,8 +274,8 @@
 
     <div class="setting-row">
       <div class="setting-info">
-        <label for="toggle-star">Favorite star</label>
-        <span class="description" id="desc-star">Hide the star icon at rest and only reveal it when hovering over a card.</span>
+        <label for="toggle-star" data-i18n="starLabel">Show star only on hover</label>
+        <span class="description" id="desc-star" data-i18n="starDescription">Hides the star and shows it only when you hover over a card. It stays visible on starred messages.</span>
       </div>
       <div class="toggle-wrapper">
         <input class="toggle-input" type="checkbox" id="toggle-star" role="switch" aria-checked="false" aria-describedby="desc-star" data-key="showFavoriteStar" />
@@ -288,9 +288,8 @@
 
     <div class="setting-row">
       <div class="setting-info">
-        <label for="toggle-indicator">Read/unread bar</label>
-        <span class="description" id="desc-indicator">Show a blue vertical bar on the left of unread messages. Click it to toggle read
-          status.</span>
+        <label for="toggle-indicator" data-i18n="indicatorLabel">Read/unread bar</label>
+        <span class="description" id="desc-indicator" data-i18n="indicatorDescription">Shows a colored bar on the left of unread messages. Click it to mark the message as read or unread.</span>
       </div>
       <div class="toggle-wrapper">
         <input class="toggle-input" type="checkbox" id="toggle-indicator" role="switch" aria-checked="false" aria-describedby="desc-indicator" data-key="showReadIndicator" />
@@ -303,14 +302,13 @@
 
     <div class="setting-row">
       <div class="setting-info">
-        <label for="color-indicator">Read indicator color</label>
-        <span class="description" id="desc-color">Color of the vertical bar shown on unread messages. Use the picker or type a
-          6-digit hex value.</span>
+        <label for="color-indicator" data-i18n="colorLabel">Bar color</label>
+        <span class="description" id="desc-color" data-i18n="colorDescription">Color of the bar on unread messages. Choose a color or enter a 6-digit hex value.</span>
       </div>
       <div class="color-wrapper">
         <input type="color" id="color-indicator" aria-describedby="desc-color" />
         <input type="text" id="color-indicator-hex" maxlength="7" placeholder="#0078d4" spellcheck="false"
-          aria-label="Read indicator color hex value" />
+          aria-label="Hex value for the bar color" data-i18n-aria-label="colorHexLabel" />
       </div>
     </div>
   </div>

@@ -2,8 +2,9 @@
   "manifest_version": 2,
   "name": "Cardview QOL",
   "version": "3.1.4",
-  "description": "Quality of life features in cardview",
+  "description": "__MSG_extensionDescription__",
   "author": "Carol Ouellet",
+  "default_locale": "en",
   "permissions": [
     "storage"
   ],

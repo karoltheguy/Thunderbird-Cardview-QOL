@@ -382,12 +382,12 @@
     }
   }
 
-  function createDeleteButton(doc) {
+  function createDeleteButton(doc, label) {
     const button = doc.createElement("button");
     button.className = buttonClass;
     button.type = "button";
-    button.title = "Delete";
-    button.setAttribute("aria-label", "Delete");
+    button.title = label;
+    button.setAttribute("aria-label", label);
     const icon = doc.createElement("span");
     icon.className = buttonIconClass;
     icon.setAttribute("aria-hidden", "true");
@@ -440,12 +440,12 @@
     row.addEventListener("mouseleave", () => row.classList.remove(hoveredClass));
   }
 
-  function ensureDeleteButton(row, doc) {
+  function ensureDeleteButton(row, doc, label) {
     const container = row.querySelector(".thread-card-icon-info") ||
       row.querySelector(".card-container") ||
       row;
     if (!container.querySelector(`:scope > .${buttonClass}`)) {
-      container.appendChild(createDeleteButton(doc));
+      container.appendChild(createDeleteButton(doc, label));
     }
   }
 
@@ -468,7 +468,7 @@
     container.appendChild(indicator);
   }
 
-  function ensureElements(doc, settings) {
+  function ensureElements(doc, settings, deleteLabel) {
     const s = { ...defaultSettings, ...settings };
     for (const row of doc.querySelectorAll(jsThreadCardSelector)) {
       // Wire hover listeners whenever any hover-dependent feature is active.
@@ -476,7 +476,7 @@
         wireHoverListeners(row);
       }
       // Delete button is always injected; the toggle controls visibility (hover-only vs always-show).
-      ensureDeleteButton(row, doc);
+      ensureDeleteButton(row, doc, deleteLabel);
       if (s.showReadIndicator) {
         ensureReadIndicator(row, doc);
       }
@@ -495,7 +495,7 @@
     }
   }
 
-  function observeThreadCards(doc, settings) {
+  function observeThreadCards(doc, settings, deleteLabel) {
     if (doc._qcdButtonObserver) {
       doc._qcdButtonObserver.disconnect();
       delete doc._qcdButtonObserver;
@@ -507,7 +507,7 @@
       scheduled = true;
       doc.defaultView.requestAnimationFrame(() => {
         scheduled = false;
-        ensureElements(doc, settings);
+        ensureElements(doc, settings, deleteLabel);
       });
     };
 
@@ -520,11 +520,11 @@
     });
   }
 
-  function applyToDoc(doc, settings) {
+  function applyToDoc(doc, settings, deleteLabel) {
     addDynamicCSS(doc, styleId, buildCSS(settings));
     removeElements(doc);
-    ensureElements(doc, settings);
-    observeThreadCards(doc, settings);
+    ensureElements(doc, settings, deleteLabel);
+    observeThreadCards(doc, settings, deleteLabel);
 
     if (doc._quickDeleteMouseDownHandler) {
       doc.removeEventListener("mousedown", doc._quickDeleteMouseDownHandler, true);
@@ -559,6 +559,8 @@
   // declaration, is what the add-on loader needs.
   class CardModifier extends ExtensionCommon.ExtensionAPI {
     getAPI(context) {
+      const deleteLabel = context.extension.localizeMessage("deleteButton") || "Delete Message";
+
       context.callOnClose({
         close() {
           for (const doc of getAllMailDocs()) {
@@ -586,7 +588,7 @@
             if (!doc) return;
 
             await waitForThreadCards(doc);
-            applyToDoc(doc, settings || {});
+            applyToDoc(doc, settings || {}, deleteLabel);
           },
 
           async reload(tabId, settings) {
@@ -594,7 +596,7 @@
             const doc = nativeTab?.chromeBrowser?.contentDocument;
             if (!doc) return;
 
-            applyToDoc(doc, settings || {});
+            applyToDoc(doc, settings || {}, deleteLabel);
           },
         }
       };

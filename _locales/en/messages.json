@@ -1,0 +1,56 @@
+{
+  "htmlLang": {
+    "message": "en"
+  },
+  "extensionDescription": {
+    "message": "Quality of life features for Cards View"
+  },
+  "deleteButton": {
+    "message": "Delete Message"
+  },
+  "optionsTitle": {
+    "message": "Cardview QOL — Settings"
+  },
+  "optionsIntro": {
+    "message": "Customize Cards View in Thunderbird."
+  },
+  "sectionHover": {
+    "message": "Cards View Options"
+  },
+  "deleteLabel": {
+    "message": "Show delete button only on hover"
+  },
+  "deleteDescription": {
+    "message": "ON: The trash icon appears only when you hover over a card. OFF: It is always visible."
+  },
+  "starLabel": {
+    "message": "Show star only on hover"
+  },
+  "starDescription": {
+    "message": "Hides the star and shows it only when you hover over a card. It stays visible on starred messages."
+  },
+  "indicatorLabel": {
+    "message": "Read/unread bar"
+  },
+  "indicatorDescription": {
+    "message": "Shows a colored bar on the left of unread messages. Click it to mark the message as read or unread."
+  },
+  "colorLabel": {
+    "message": "Bar color"
+  },
+  "colorDescription": {
+    "message": "Color of the bar on unread messages. Choose a color or enter a 6-digit hex value."
+  },
+  "colorHexLabel": {
+    "message": "Hex value for the bar color"
+  },
+  "statusSaved": {
+    "message": "✓ Saved"
+  },
+  "statusSaveError": {
+    "message": "Unable to save settings"
+  },
+  "statusLoadError": {
+    "message": "Unable to load settings"
+  }
+}
